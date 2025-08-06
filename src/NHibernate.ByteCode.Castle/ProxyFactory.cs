@@ -7,7 +7,7 @@ namespace NHibernate.ByteCode.Castle
 {
 	public class ProxyFactory : AbstractProxyFactory
 	{
-		protected static readonly IInternalLogger log = LoggerProvider.LoggerFor(typeof (ProxyFactory));
+		protected static readonly INHibernateLogger log = NHibernateLogger.For(typeof (ProxyFactory));
 		private static readonly ProxyGenerator ProxyGenerator = new ProxyGenerator();
 
 		protected static ProxyGenerator DefaultProxyGenerator
@@ -26,7 +26,7 @@ namespace NHibernate.ByteCode.Castle
 			try
 			{
 				var initializer = new LazyInitializer(EntityName, PersistentClass, id, GetIdentifierMethod,
-				                                            SetIdentifierMethod, ComponentIdType, session);
+				                                            SetIdentifierMethod, ComponentIdType, session, OverridesEquals);
 
 				object generatedProxy = IsClassProxy
 				                        	? ProxyGenerator.CreateClassProxy(PersistentClass, Interfaces, initializer)
@@ -38,7 +38,7 @@ namespace NHibernate.ByteCode.Castle
 			}
 			catch (Exception e)
 			{
-				log.Error("Creating a proxy instance failed", e);
+				log.Error(e, "Creating a proxy instance failed");
 				throw new HibernateException("Creating a proxy instance failed", e);
 			}
 		}

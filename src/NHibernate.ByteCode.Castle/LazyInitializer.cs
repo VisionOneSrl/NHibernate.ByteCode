@@ -34,8 +34,8 @@ namespace NHibernate.ByteCode.Castle
 		/// <param name="session">The ISession this Proxy is in.</param>
 		public LazyInitializer(string entityName, System.Type persistentClass, object id, 
 		                             MethodInfo getIdentifierMethod, MethodInfo setIdentifierMethod, 
-		                             IAbstractComponentType componentIdType, ISessionImplementor session)
-			:base(entityName, persistentClass, id, getIdentifierMethod, setIdentifierMethod, componentIdType, session)
+		                             IAbstractComponentType componentIdType, ISessionImplementor session, bool overrideEquals)
+			:base(entityName, persistentClass, id, getIdentifierMethod, setIdentifierMethod, componentIdType, session, overrideEquals)
 		{
 		}
 
